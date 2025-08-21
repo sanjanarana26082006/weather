@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forecast - WeatherNow</title>
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url('https://images.unsplash.com/photo-1504386106331-3e4e71712b38') no-repeat center center/cover;
+  min-height: 100vh;
+}
+
+
+    /* Header */
+    header {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00d9ff;
+      cursor: pointer;
+    }
+
+    nav a {
+      position: relative;
+      text-decoration: none;
+      color: white;
+      margin: 0 10px;
+      font-size: 16px;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(0, 217, 255, 0.15);
+      color: #00d9ff;
+      box-shadow: 0 0 10px #00c8ff;
+    }
+
+    nav a.active {
+      color: #00d9ff;
+      font-weight: bold;
+    }
+
+    /* Forecast Section */
+    .forecast-container {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .forecast-container h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #00d9ff;
+    }
+
+    /* Search Box */
+    .search-box {
+  margin-bottom: 50px; /* increased spacing */
+}
+    .search-box input {
+  padding: 14px 22px;
+  width: 320px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+
+  background: rgba(20, 20, 20, 0.85); /* darker background */
+  color: #00d9ff; /* glowing text */
+  font-weight: 500;
+
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.5), inset 0 0 8px rgba(0, 217, 255, 0.3);
+  transition: 0.3s ease;
+}
+
+.search-box input::placeholder {
+  color: rgba(200, 200, 200, 0.7);
+}
+
+.search-box input:focus {
+  background: rgba(30, 30, 30, 0.95);
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.8), inset 0 0 10px rgba(0, 217, 255, 0.4);
+}
+
+    /* Live Weather */
+    .live-weather {
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 40px;
+      box-shadow: 0 0 15px rgba(0,217,255,0.4);
+    }
+
+    .live-weather h3 {
+      color: #00d9ff;
+      margin-bottom: 10px;
+    }
+
+    .live-weather p {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+
+    /* Forecast Cards */
+    .forecast-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      padding: 20px;
+      width: 160px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0, 217, 255, 0.5);
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-size: 20px;
+      color: #00d9ff;
+    }
+
+    /* Hourly Forecast Carousel */
+    .hourly-container {
+      margin-top: 40px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px;
+    }
+
+    .hour-card {
+      display: inline-block;
+      background: rgba(0,0,0,0.5);
+      border-radius: 15px;
+      padding: 15px;
+      width: 100px;
+      margin-right: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 217, 255, 0.3);
+    }
+
+    /* Unit Toggle */
+    .unit-toggle {
+      margin-top: 20px;
+    }
+
+    .unit-toggle button {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #00d9ff;
+      color: #00d9ff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 0 5px;
+      transition: 0.3s ease;
+    }
+
+    .unit-toggle button:hover {
+      background: #00d9ff;
+      color: black;
+      box-shadow: 0 0 10px #00d9ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>WeatherNow</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="forecast.html" class="active">Forecast</a>
+      <a href="cities.html">Cities</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Forecast Section -->
+  <section class="forecast-container">
+    <h2>Weather Forecast</h2>
+    
+    <!-- Search Box -->
+    <div class="search-box">
+      <input type="text" placeholder="Enter city name...">
+    </div>
+
+    <!-- Live Weather -->
+    <div class="live-weather">
+      <h3>Current Weather</h3>
+      <p>🌤 Partly Cloudy</p>
+      <p>Temperature: 26°C</p>
+      <p>Humidity: 65%</p>
+      <p>Wind: 12 km/h</p>
+    </div>
+
+    <!-- Unit Toggle -->
+    <div class="unit-toggle">
+      <button>°C</button>
+      <button>°F</button>
+    </div>
+
+    <!-- Forecast Cards -->
+    <div class="forecast-cards">
+      <div class="card">
+        <h3>Today</h3>
+        <p>☀️ Sunny</p>
+        <p>27°C</p>
+      </div>
+      <div class="card">
+        <h3>Tomorrow</h3>
+        <p>🌤 Cloudy</p>
+        <p>25°C</p>
+      </div>
+      <div class="card">
+        <h3>Day 3</h3>
+        <p>🌧 Rain</p>
+        <p>22°C</p>
+      </div>
+      <div class="card">
+        <h3>Day 4</h3>
+        <p>⛅ Cloudy</p>
+        <p>24°C</p>
+      </div>
+      <div class="card">
+        <h3>Day 5</h3>
+        <p>⛈ Thunder</p>
+        <p>21°C</p>
+      </div>
+    </div>
+
+    <!-- Hourly Forecast -->
+    <div class="hourly-container">
+      <div class="hour-card">1 PM<br>☀️<br>27°C</div>
+      <div class="hour-card">2 PM<br>🌤<br>26°C</div>
+      <div class="hour-card">3 PM<br>🌤<br>26°C</div>
+      <div class="hour-card">4 PM<br>🌧<br>24°C</div>
+      <div class="hour-card">5 PM<br>🌧<br>23°C</div>
+      <div class="hour-card">6 PM<br>⛈<br>22°C</div>
+    </div>
+  </section>
+</body>
+</html>
